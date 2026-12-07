@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 
-import Login from "./components/Login.jsx";
-import Register from "./components/Register.jsx";
 import Badge from "./components/Badge.jsx";
+import Login from "./components/Login.jsx";
+import Navbar from "./components/Navbar.jsx";
+import Register from "./components/Register.jsx";
 
 const emptyForm = {
 	name: "",
@@ -216,68 +217,148 @@ export default function App() {
 	};
 
 	return (
-		<main className="container">
-			<header className="hero">
-				<p className="hero-text">Native Plant Administration</p>
-				<h1>Native Plant Database</h1>
-				<p>Browse native plant records or sign in to manage the catalog.</p>
-			</header>
+		<div>
+			<Navbar/>
+			
+			<main className="container">
+				<header className="hero">
+					<p className="hero-text">Native Plant Administration</p>
+					<h1>Native Plant Database</h1>
+					<p>Browse native plant records or sign in to manage the catalog.</p>
+				</header>
 
-			{user ? (
-				<section className="admin-bar" aria-label="Administrator controls">
-					<p>Signed in as {user.name}.</p>
-					<button type="button" onClick={logout}>Log out</button>
-				</section>
-			) : (
-				<section className="auth-panel" aria-label="Administrator authentication">
-					<Login onAuthenticated={onAuthenticated}/>
-					<Register/>
-				</section>
-			)}
+				{user ? (
+					<section className="admin-bar" aria-label="Administrator controls">
+						<p>Signed in as {user.name}.</p>
+						<button type="button" onClick={logout}>Log out</button>
+					</section>
+				) : (
+					<section className="auth-panel" aria-label="Administrator authentication">
+						<Login onAuthenticated={onAuthenticated}/>
+						<Register/>
+					</section>
+				)}
 
-			{user && (
-				<section className="panel">
-					<h2>{isEditing? "Edit Plant" : "Add Plant"}</h2>
-					<form className="plant-form" onSubmit={onSubmit}>
-						<label htmlFor="name">
-							Common name
-							<input id="name" name="name" value={formData.name} onChange={onChange} required />
-						</label>
+				{user && (
+					<section className="panel">
+						<h2>{isEditing? "Edit Plant" : "Add Plant"}</h2>
+						<form className="plant-form" onSubmit={onSubmit}>
+							<label htmlFor="name">
+								Common name
+								<input id="name" name="name" value={formData.name} onChange={onChange} required />
+							</label>
 
-						<label htmlFor="scientificName">
-							Scientific name
-							<input id="scientificName" name="scientificName" value={formData.scientificName} onChange={onChange} required />
-						</label>
+							<label htmlFor="scientificName">
+								Scientific name
+								<input id="scientificName" name="scientificName" value={formData.scientificName} onChange={onChange} required />
+							</label>
 
-						<label htmlFor="sunlight">
-							Sunlight
-							<select id="sunlight" name="sunlight" value={formData.sunlight} onChange={onChange} required>
-								<option value="">Select sunlight</option>
+							<label htmlFor="sunlight">
+								Sunlight
+								<select id="sunlight" name="sunlight" value={formData.sunlight} onChange={onChange} required>
+									<option value="">Select sunlight</option>
+									<option>Full Sun</option>
+									<option>Partial Shade</option>
+									<option>Full Shade</option>
+								</select>
+							</label>
+
+							<label htmlFor="soil">
+								Soil
+								<select id="soil" name="soil" value={formData.soil} onChange={onChange} required>
+									<option value="">Select soil</option>
+									<option>Moist</option>
+									<option>Well-drained</option>
+									<option>Average to dry</option>
+								</select>
+							</label>
+
+							<label htmlFor="height">
+								Height (feet)
+								<input id="height" name="height" type="number" min="0" step="0.01" value={formData.height} onChange={onChange} required />
+							</label>
+
+							<label htmlFor="bloomSeason">
+								Bloom season
+								<select id="bloomSeason" name="bloomSeason" value={formData.bloomSeason} onChange={onChange} required>
+									<option value="">Select bloom season</option>
+									<option>Spring</option>
+									<option>Spring to Summer</option>
+									<option>Summer</option>
+									<option>Summer to Fall</option>
+									<option>Late Summer to Fall</option>
+									<option>Fall</option>
+									<option>Year-round</option>
+								</select>
+							</label>
+
+							<label className="wide" htmlFor="description">
+								Description
+								<textarea id="description" name="description" value={formData.description} onChange={onChange} required />
+							</label>
+
+							<div className="wide form-actions">
+								<button type="submit" disabled={loading}>{isEditing ? "Update" : "Create"}</button>
+								{isEditing && <button type="button" onClick={resetForm}>Cancel</button>}
+							</div>
+						</form>
+					</section>
+				)}
+
+				{(error || message) && (
+					<p className={error ? "error" : "message"} role={error ? "alert" : "status"}>
+						{error || message}
+					</p>
+				)}
+
+				<section className="catalog">
+					<div className="catalog-header">
+						<div>
+							<h2> Plant Catalog </h2>
+							<p> {filteredPlants.length} plants found </p>
+						</div>
+						
+						<div className="catalog-controls">
+							<button
+								className="name-sort-button"
+								type="button"
+								aria-label={`Sort by name ${nameSortAscending ? "A to Z" : "Z to A"}`}
+								onClick={() => setNameSortAscending((ascending) => !ascending)}
+							>
+								Name: {nameSortAscending? "A-Z" : "Z-A"}
+							</button>
+
+							<select
+								className="sunlight-filter"
+								aria-label="Filter by sunlight"
+								value={sunlightFilter}
+								onChange={(event) => setSunlightFilter(event.target.value)}
+							>
+								<option value="">All sunlight</option>
 								<option>Full Sun</option>
 								<option>Partial Shade</option>
 								<option>Full Shade</option>
 							</select>
-						</label>
 
-						<label htmlFor="soil">
-							Soil
-							<select id="soil" name="soil" value={formData.soil} onChange={onChange} required>
-								<option value="">Select soil</option>
+							<select
+								className="soil-filter"
+								aria-label="Filter by soil"
+								value={soilFilter}
+								onChange={(event) => setSoilFilter(event.target.value)}
+							>
+								<option value="">All soil types</option>
 								<option>Moist</option>
 								<option>Well-drained</option>
 								<option>Average to dry</option>
 							</select>
-						</label>
 
-						<label htmlFor="height">
-							Height (feet)
-							<input id="height" name="height" type="number" min="0" step="0.01" value={formData.height} onChange={onChange} required />
-						</label>
-
-						<label htmlFor="bloomSeason">
-							Bloom season
-							<select id="bloomSeason" name="bloomSeason" value={formData.bloomSeason} onChange={onChange} required>
-								<option value="">Select bloom season</option>
+							<select
+								className="bloom-filter"
+								aria-label="Filter by bloom season"
+								value={bloomSeasonFilter}
+								onChange={(event) => setBloomSeasonFilter(event.target.value)}
+							>
+								<option value="">All bloom seasons</option>
 								<option>Spring</option>
 								<option>Spring to Summer</option>
 								<option>Summer</option>
@@ -286,148 +367,72 @@ export default function App() {
 								<option>Fall</option>
 								<option>Year-round</option>
 							</select>
-						</label>
 
-						<label className="wide" htmlFor="description">
-							Description
-							<textarea id="description" name="description" value={formData.description} onChange={onChange} required />
-						</label>
-
-						<div className="wide form-actions">
-							<button type="submit" disabled={loading}>{isEditing ? "Update" : "Create"}</button>
-							{isEditing && <button type="button" onClick={resetForm}>Cancel</button>}
+							<button
+								className={`favorites-filter${showFavorites ? " is-active" : ""}`}
+								type="button"
+								aria-pressed={showFavorites}
+								onClick={() => setShowFavorites((showing) => !showing)}
+							>
+								{showFavorites ? "Showing favorites" : "Show favorites"} ({favoritePlantIds.length})
+							</button>
+							
+							<input
+								className="search"
+								type="search"
+								placeholder="Search plants"
+								value={search}
+								onChange={(event) => setSearch(event.target.value)}
+							/>
 						</div>
-					</form>
-				</section>
-			)}
-
-			{(error || message) && (
-				<p className={error ? "error" : "message"} role={error ? "alert" : "status"}>
-					{error || message}
-				</p>
-			)}
-
-			<section className="catalog">
-				<div className="catalog-header">
-					<div>
-						<h2> Plant Catalog </h2>
-						<p> {filteredPlants.length} plants found </p>
 					</div>
+
+					{loading && (
+						<p> Loading plants... </p>
+					)}
 					
-					<div className="catalog-controls">
-						<button
-							className="name-sort-button"
-							type="button"
-							aria-label={`Sort by name ${nameSortAscending ? "A to Z" : "Z to A"}`}
-							onClick={() => setNameSortAscending((ascending) => !ascending)}
-						>
-							Name: {nameSortAscending? "A-Z" : "Z-A"}
-						</button>
+					{!loading && filteredPlants.length === 0 && (
+						<p> No plants found. </p>
+					)}
 
-						<select
-							className="sunlight-filter"
-							aria-label="Filter by sunlight"
-							value={sunlightFilter}
-							onChange={(event) => setSunlightFilter(event.target.value)}
-						>
-							<option value="">All sunlight</option>
-							<option>Full Sun</option>
-							<option>Partial Shade</option>
-							<option>Full Shade</option>
-						</select>
+					<div className="plant-list">
+						{sortedPlants.map(({ _id: id, ...plant }) => {
+							const { bg, border } = mapSunlight(plant.sunlight);
 
-						<select
-							className="soil-filter"
-							aria-label="Filter by soil"
-							value={soilFilter}
-							onChange={(event) => setSoilFilter(event.target.value)}
-						>
-							<option value="">All soil types</option>
-							<option>Moist</option>
-							<option>Well-drained</option>
-							<option>Average to dry</option>
-						</select>
-
-						<select
-							className="bloom-filter"
-							aria-label="Filter by bloom season"
-							value={bloomSeasonFilter}
-							onChange={(event) => setBloomSeasonFilter(event.target.value)}
-						>
-							<option value="">All bloom seasons</option>
-							<option>Spring</option>
-							<option>Spring to Summer</option>
-							<option>Summer</option>
-							<option>Summer to Fall</option>
-							<option>Late Summer to Fall</option>
-							<option>Fall</option>
-							<option>Year-round</option>
-						</select>
-
-						<button
-							className={`favorites-filter${showFavorites ? " is-active" : ""}`}
-							type="button"
-							aria-pressed={showFavorites}
-							onClick={() => setShowFavorites((showing) => !showing)}
-						>
-							{showFavorites ? "Showing favorites" : "Show favorites"} ({favoritePlantIds.length})
-						</button>
-						
-						<input
-							className="search"
-							type="search"
-							placeholder="Search plants"
-							value={search}
-							onChange={(event) => setSearch(event.target.value)}
-						/>
+							return (
+								<div className="plant-card" key={id}>
+									<div className="card-header">
+										<h3> {plant.name} </h3>
+										<Badge bg={bg} border={border}> {plant.sunlight} </Badge>
+									</div>
+									<p> <em> {plant.scientificName} </em> </p>
+									<p> {plant.description} </p>
+									<p><strong>Soil:</strong> {plant.soil}</p>
+									<p><strong>Height:</strong> {plant.height} feet</p>
+									<p><strong>Bloom:</strong> {plant.bloomSeason}</p>
+									<div className="card-actions">
+										<button
+											className={`favorite-button${favoritePlantIds.includes(id) ? " is-favorite" : ""}`}
+											type="button"
+											aria-label={`${favoritePlantIds.includes(id) ? "Remove" : "Add"} ${plant.name} ${favoritePlantIds.includes(id) ? "from" : "to"} favorites`}
+											aria-pressed={favoritePlantIds.includes(id)}
+											onClick={() => toggleFavorite(id)}
+										>
+											{favoritePlantIds.includes(id) ? "★ Saved" : "☆ Save"}
+										</button>
+										{user && (
+											<>
+												<button type="button" onClick={() => editPlant(plant)}>Edit</button>
+												<button type="button" onClick={() => deletePlant(id)}>Delete</button>
+											</>
+										)}
+									</div>
+								</div>
+							);
+			})}
 					</div>
-				</div>
-
-				{loading && (
-					<p> Loading plants... </p>
-				)}
-				
-				{!loading && filteredPlants.length === 0 && (
-					<p> No plants found. </p>
-				)}
-
-				<div className="plant-list">
-					{sortedPlants.map(({ _id: id, ...plant }) => {
-						const { bg, border } = mapSunlight(plant.sunlight);
-
-						return (
-							<div className="plant-card" key={id}>
-								<div className="card-header">
-									<h3> {plant.name} </h3>
-									<Badge bg={bg} border={border}> {plant.sunlight} </Badge>
-								</div>
-								<p> <em> {plant.scientificName} </em> </p>
-								<p> {plant.description} </p>
-								<p><strong>Soil:</strong> {plant.soil}</p>
-								<p><strong>Height:</strong> {plant.height} feet</p>
-								<p><strong>Bloom:</strong> {plant.bloomSeason}</p>
-								<div className="card-actions">
-									<button
-										className={`favorite-button${favoritePlantIds.includes(id) ? " is-favorite" : ""}`}
-										type="button"
-										aria-label={`${favoritePlantIds.includes(id) ? "Remove" : "Add"} ${plant.name} ${favoritePlantIds.includes(id) ? "from" : "to"} favorites`}
-										aria-pressed={favoritePlantIds.includes(id)}
-										onClick={() => toggleFavorite(id)}
-									>
-										{favoritePlantIds.includes(id) ? "★ Saved" : "☆ Save"}
-									</button>
-									{user && (
-										<>
-											<button type="button" onClick={() => editPlant(plant)}>Edit</button>
-											<button type="button" onClick={() => deletePlant(id)}>Delete</button>
-										</>
-									)}
-								</div>
-							</div>
-						);
-		})}
-				</div>
-			</section>
-		</main>
+				</section>
+			</main>
+		</div>
 	);
 }
