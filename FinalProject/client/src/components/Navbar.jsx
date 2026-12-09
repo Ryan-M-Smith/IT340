@@ -1,13 +1,14 @@
+import { Link } from "react-router-dom";
 
 export default function Navbar({ isLoggedIn, onLogout }) {
 	return (
 		<nav className="navbar">
 			<span className="navbar-brand">Native Plant App</span>
 
-			<ul className="links" aria-label="Main navigation">
-				<li> <a href="/"> Home </a> </li>
-				<li> <a href="/directory"> Directory </a> </li>
-			</ul>
+			<div className="links">
+				<Link className="link" to="/"> Home </Link>
+				<Link className="link" to="/directory"> Directory </Link>
+			</div>
 
 			<button>
 				{isLoggedIn? "Sign Out" : "Sign In"}

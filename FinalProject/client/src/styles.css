@@ -54,11 +54,9 @@ body {
 	gap: 6px;
 	margin: 0 auto;
 	padding: 0;
-	list-style-type: none;
 }
 
-.navbar .links a {
-	display: block;
+.navbar .links .link {
 	padding: 9px 12px;
 	border-radius: 8px;
 	text-decoration: none;
@@ -67,8 +65,8 @@ body {
 	transition: background-color 150ms ease, color 150ms ease;
 }
 
-.navbar .links a:hover,
-.navbar .links a:focus-visible {
+.navbar .links .link:hover,
+.navbar .links .link:focus-visible {
 	background: rgba(154, 225, 157, 0.28);
 	color: var(--fern);
 }
@@ -128,6 +126,27 @@ select {
 	font-weight: 800;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
+}
+
+.home-link {
+	display: inline-block;
+	width: fit-content;
+	padding: 10px 14px;
+	border-radius: 8px;
+	background: var(--fern);
+	color: var(--surface);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+	background: var(--graphite);
+}
+
+.home-link:focus-visible {
+	outline: 3px solid var(--celadon);
+	outline-offset: 2px;
 }
 
 .panel {
