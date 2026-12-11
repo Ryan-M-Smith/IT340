@@ -349,6 +349,18 @@ label {
 	gap: 10px;
 }
 
+.card-body {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.badge-row {
+	display: flex;
+	flex-flow: row wrap;
+	gap: 8px;
+}
+
 .card-actions button,
 .plant-form button,
 .auth-form button {
