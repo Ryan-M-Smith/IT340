@@ -65,7 +65,7 @@ export default function Home() {
 				</article>
 				<article className="home-highlight">
 					<span className="highlight-number">03</span>
-					<h2>Save favorites</h2>
+					<h2> Save your favorites </h2>
 					<p>Keep promising plants handy as you explore the directory.</p>
 				</article>
 			</section>
