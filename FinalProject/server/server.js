@@ -2,11 +2,13 @@ import express from "express";
 import Cors from "cors";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import authRoutes from "./routes/auth.js";
 import plantRoutes from "./routes/plants.js";
 
-dotenv.config();
+dotenv.config({ path: resolve(dirname(fileURLToPath(import.meta.url)), "../.env") });
 
 const app = express();
 const mongoUri = process.env.MONGO_URI || "mongodb://localhost:27017/PlantDatabase";
