@@ -74,9 +74,12 @@ export default function Admin({ user }) {
 			...plant,
 			height: String(plant.height)
 		});
+
 		setEditingId(plant._id);
 		setMessage("");
 		setError("");
+
+		window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
 	};
 
 	const deletePlant = async (id) => {
@@ -163,11 +166,13 @@ export default function Admin({ user }) {
 
 						<label htmlFor="height">
 							Height (feet)
+							
 							<input id="height" name="height" type="number" min="0" step="0.01" value={formData.height} onChange={onChange} required />
 						</label>
 
 						<label htmlFor="bloomSeason">
 							Bloom season
+							
 							<select id="bloomSeason" name="bloomSeason" value={formData.bloomSeason} onChange={onChange} required>
 								<option value="">Select bloom season</option>
 								<option>Spring</option>
@@ -182,12 +187,15 @@ export default function Admin({ user }) {
 
 						<label className="wide" htmlFor="description">
 							Description
-							<textarea id="description" name="description" value={formData.description} onChange={onChange} required />
+							<textarea id="description" name="description" value={formData.description} onChange={onChange} required/>
 						</label>
 
 						<div className="wide form-actions">
-							<button type="submit" disabled={loading}>{isEditing ? "Update plant" : "Create plant"}</button>
-							{isEditing && <button type="button" onClick={resetForm}>Cancel</button>}
+							<button type="submit" disabled={loading}>
+								{isEditing ? "Update plant" : "Create plant"}
+							</button>
+
+							{isEditing && <button type="button" onClick={resetForm}> Cancel </button>}
 						</div>
 					</form>
 				</section>
