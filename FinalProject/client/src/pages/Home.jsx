@@ -1,22 +1,32 @@
 import { Link } from "react-router-dom";
+import { FaSeedling } from "react-icons/fa";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 export default function Home() {
 	return (
 		<main className="container home-page">
 			<section className="home-hero">
 				<div className="home-copy">
-					<p className="home-eyebrow"><span aria-hidden="true">✳</span> A field guide to local flora</p>
-					<h1>Make room for <em>native.</em></h1>
+					<p className="home-eyebrow">
+						<FaSeedling className="home-eyebrow-icon" aria-hidden="true"/>
+						A field guide to local flora
+					</p>
+
+					<h1> Make room for <em>native.</em> </h1>
+
 					<p className="home-intro">
 						Find plants that belong in your landscape. Explore a growing directory
 						of native species and discover what works for your space.
 					</p>
+
 					<div className="home-actions">
 						<Link className="home-primary" to="/directory">
-							Explore the directory <span aria-hidden="true">→</span>
+							Explore the directory
+							<FaArrowUpRightFromSquare className="home-arrow" aria-hidden="true"/>
 						</Link>
 						<Link className="home-secondary" to="/login">Administrator sign in</Link>
 					</div>
+
 					<p className="home-note">Search and filter by sunlight, soil, and bloom season.</p>
 				</div>
 

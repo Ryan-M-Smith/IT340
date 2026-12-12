@@ -194,8 +194,9 @@ select {
 	text-transform: uppercase;
 }
 
-.home-eyebrow span {
+.home-eyebrow-icon {
 	font-size: 1rem;
+	flex: 0 0 auto;
 }
 
 .home-copy h1 {

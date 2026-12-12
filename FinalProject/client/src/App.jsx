@@ -7,16 +7,14 @@ import LoginPage from "./pages/Login.jsx";
 import Admin from "./pages/Admin.jsx";
 import Navbar from "./components/Navbar.jsx";
 
-const getStoredUser = () => {
-	try {
-		return JSON.parse(localStorage.getItem("user") || "null");
-	} catch {
-		return null;
-	}
-};
-
 export default function App() {
-	const [user, setUser] = useState(getStoredUser);
+	const [user, setUser] = useState(() => {
+		try {
+			return JSON.parse(localStorage.getItem("user") || "null");
+		} catch {
+			return null;
+		}
+	});
 
 	const logout = () => {
 		localStorage.removeItem("token");
@@ -26,13 +24,13 @@ export default function App() {
 
 	return (
 		<BrowserRouter>
-			<Navbar user={user} onLogout={logout} />
+			<Navbar authenticated={user !== null} onLogout={logout}/>
 
 			<Routes>
-				<Route path="/" element={<Home />} />
-				<Route path="/directory" element={<Directory />} />
-				<Route path="/login" element={user ? <Navigate to="/admin" replace /> : <LoginPage onAuthenticated={setUser} />} />
-				<Route path="/admin" element={user ? <Admin user={user} /> : <Navigate to="/login" replace />} />
+				<Route path="/" element={<Home/>}/>
+				<Route path="/directory" element={<Directory/>}/>
+				<Route path="/login" element={user? <Navigate to="/admin" replace/> : <LoginPage onAuthenticated={setUser}/>}/>
+				<Route path="/admin" element={user? <Admin user={user}/> : <Navigate to="/login" replace />} />
 			</Routes>
 		</BrowserRouter>
 	);
