@@ -58,11 +58,13 @@ export default function Home() {
 					<h2>Find your fit</h2>
 					<p>Filter plants by the sunlight and soil conditions in your garden.</p>
 				</article>
+				
 				<article className="home-highlight">
 					<span className="highlight-number">02</span>
 					<h2>Plan for color</h2>
 					<p>Browse bloom seasons to keep something growing through the year.</p>
 				</article>
+				
 				<article className="home-highlight">
 					<span className="highlight-number">03</span>
 					<h2> Save your favorites </h2>
