@@ -24,7 +24,7 @@ export default function Home() {
 							Explore the directory
 							<FaArrowUpRightFromSquare className="home-arrow" aria-hidden="true"/>
 						</Link>
-						<Link className="home-secondary" to="/login">Administrator sign in</Link>
+						<Link className="home-secondary" to="/login">Member sign in</Link>
 					</div>
 
 					<p className="home-note">Search and filter by sunlight, soil, and bloom season.</p>

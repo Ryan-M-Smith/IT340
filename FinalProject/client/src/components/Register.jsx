@@ -28,7 +28,7 @@ export default function Register({ onRegistered }) {
 
 	return (
 		<form onSubmit={submit} className="auth-form">
-			<h2> Create administrator account </h2>
+			<h2> Become a member </h2>
 			
 			<input
 				type="text"

@@ -30,7 +30,7 @@ export default function Login({ onAuthenticated }) {
 
 	return (
 		<form onSubmit={submit} className="auth-form">
-			<h2> Administrator log in </h2>
+			<h2> Member log in </h2>
 
 			<input
 				type="email"

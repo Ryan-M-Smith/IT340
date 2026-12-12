@@ -4,7 +4,7 @@ import { useState } from "react";
 import Directory from "./pages/Directory.jsx";
 import Home from "./pages/Home.jsx";
 import LoginPage from "./pages/Login.jsx";
-import Admin from "./pages/Admin.jsx";
+import Member from "./pages/Member.jsx";
 import Navbar from "./components/Navbar.jsx";
 
 export default function App() {
@@ -29,8 +29,9 @@ export default function App() {
 			<Routes>
 				<Route path="/" element={<Home/>}/>
 				<Route path="/directory" element={<Directory/>}/>
-				<Route path="/login" element={user? <Navigate to="/admin" replace/> : <LoginPage onAuthenticated={setUser}/>}/>
-				<Route path="/admin" element={user? <Admin user={user}/> : <Navigate to="/login" replace />} />
+				<Route path="/login" element={user? <Navigate to="/member" replace/> : <LoginPage onAuthenticated={setUser}/>}/>
+				<Route path="/member" element={user? <Member user={user}/> : <Navigate to="/login" replace />} />
+				<Route path="/admin" element={<Navigate to={user ? "/member" : "/login"} replace />} />
 			</Routes>
 		</BrowserRouter>
 	);

@@ -12,7 +12,7 @@ const emptyForm = {
 	bloomSeason: ""
 };
 
-export default function Admin({ user }) {
+export default function Member({ user }) {
 	const [formData, setFormData] = useState(emptyForm);
 	const [editingId, setEditingId] = useState(null);
 	const [refreshKey, setRefreshKey] = useState(0);
@@ -117,9 +117,9 @@ export default function Admin({ user }) {
 	};
 
 	return (
-		<main className="container admin-container">
+		<main className="container member-container">
 			<header className="hero">
-				<p className="hero-text">Native Plant Administration</p>
+				<p className="hero-text">Member workspace</p>
 				<h1>Manage the plant catalog</h1>
 				<p>Signed in as {user.name}. Add new plants or update existing directory entries.</p>
 			</header>
@@ -130,7 +130,7 @@ export default function Admin({ user }) {
 				</p>
 			)}
 
-			<div className="admin-workspace">
+			<div className="member-workspace">
 				<section className="panel editor-panel">
 					<h2>{isEditing ? "Edit Plant" : "Add Plant"}</h2>
 					<form className="plant-form" onSubmit={onSubmit}>

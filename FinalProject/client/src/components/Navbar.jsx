@@ -7,15 +7,15 @@ export default function Navbar({ authenticated, onLogout }) {
 
 	return (
 		<nav className="navbar">
-			<Link className="navbar-brand" to="/" aria-label="Native Plant Guide home">
+			<Link className="navbar-brand" to="/" aria-label="Native Plant App home">
 				<FaLeaf className="navbar-mark" aria-hidden="true" />
-				<span> Native Plant Guide </span>
+				<span> Native Plant App </span>
 			</Link>
 
 			<div className="links">
 				<Link className="link" to="/"> Home </Link>
 				<Link className="link" to="/directory"> Directory </Link>
-				{authenticated && <Link className="link" to="/admin"> Admin </Link>}
+				{authenticated && <Link className="link" to="/member"> Member </Link>}
 			</div>
 
 			{authenticated? (
