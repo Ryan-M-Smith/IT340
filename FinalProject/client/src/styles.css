@@ -42,10 +42,20 @@ body {
 }
 
 .navbar-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
 	color: var(--fern);
 	font-size: 1.05rem;
 	font-weight: 700;
 	letter-spacing: -0.02em;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.navbar-mark {
+	width: 27px;
+	height: 27px;
 }
 
 .navbar .links {
@@ -79,7 +89,6 @@ body {
 	color: var(--surface);
 	font-weight: 600;
 	cursor: pointer;
-	transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .navbar button:hover,
@@ -149,6 +158,169 @@ select {
 	outline-offset: 2px;
 }
 
+.home-page {
+	gap: 24px;
+}
+
+.home-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+	align-items: center;
+	min-height: 430px;
+	padding: clamp(28px, 5vw, 58px);
+	overflow: hidden;
+	background:
+		radial-gradient(ellipse at 86% 20%, rgba(154, 225, 157, 0.15), transparent 35%),
+		var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 26px;
+	box-shadow: 0 14px 36px var(--shadow);
+}
+
+.home-copy {
+	position: relative;
+	z-index: 1;
+}
+
+.home-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 18px;
+	color: var(--fern);
+	font-size: 0.78rem;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.home-eyebrow span {
+	font-size: 1rem;
+}
+
+.home-copy h1 {
+	max-width: 580px;
+	margin: 0;
+	font-size: clamp(2.7rem, 5.3vw, 4.7rem);
+	line-height: 1.02;
+	letter-spacing: -0.065em;
+}
+
+.home-copy h1 em {
+	color: var(--fern);
+	font-family: Georgia, "Times New Roman", serif;
+	font-style: italic;
+}
+
+.home-intro {
+	max-width: 510px;
+	margin: 20px 0 24px;
+	color: var(--iron-grey);
+	font-size: 1.08rem;
+	line-height: 1.65;
+}
+
+.home-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.home-primary,
+.home-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 46px;
+	padding: 0 17px;
+	border-radius: 9px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.home-primary {
+	gap: 12px;
+	background: var(--fern);
+	color: var(--surface);
+}
+
+.home-primary span {
+	font-size: 1.2rem;
+}
+
+.home-primary:hover {
+	background: var(--graphite);
+}
+
+.home-secondary {
+	border: 1px solid var(--border);
+	color: var(--iron-grey);
+}
+
+.home-secondary:hover {
+	background: var(--subtle-surface);
+	color: var(--fern);
+}
+
+.home-primary:focus-visible,
+.home-secondary:focus-visible {
+	outline: 3px solid var(--celadon);
+	outline-offset: 3px;
+}
+
+.home-note {
+	margin: 18px 0 0;
+	color: var(--grey-olive);
+	font-size: 0.88rem;
+}
+
+.home-art {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+}
+
+.home-art svg {
+	display: block;
+	width: min(100%, 410px);
+	height: auto;
+}
+
+.home-highlights {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.home-highlight {
+	min-height: 150px;
+	padding: 21px 23px;
+	background: rgba(255, 255, 255, 0.82);
+	border: 1px solid var(--border);
+	border-radius: 15px;
+}
+
+.highlight-number {
+	color: var(--fern);
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+}
+
+.home-highlight h2 {
+	margin: 10px 0 7px;
+	font-size: 1.12rem;
+}
+
+.home-highlight p {
+	margin: 0;
+	color: var(--iron-grey);
+	font-size: 0.93rem;
+	line-height: 1.5;
+}
+
 .panel {
 	background: var(--surface);
 	border: 1px solid var(--border);
@@ -175,6 +347,29 @@ select {
 	border-radius: 12px;
 }
 
+.auth-form input,
+.plant-form input,
+.plant-form select,
+.plant-form textarea {
+	width: 100%;
+	min-height: 42px;
+	padding: 10px 12px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--surface);
+	color: inherit;
+}
+
+.plant-form input,
+.plant-form select {
+	height: 42px;
+}
+
+.plant-form textarea {
+	min-height: 110px;
+	resize: vertical;
+}
+
 h2 {
 	margin: 0 0 20px;
 	font-size: 1.5rem;
@@ -189,6 +384,32 @@ h2 {
 
 .wide {
 	grid-column: 1 / -1;
+}
+
+.form-actions {
+	display: flex;
+	gap: 10px;
+}
+
+.form-actions button:disabled {
+	cursor: wait;
+	opacity: 0.65;
+}
+
+.admin-workspace {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: 1.25rem;
+}
+
+.admin-workspace > .catalog {
+	width: 100%;
+	min-width: 0;
+}
+
+.editor-panel {
+	padding: 22px;
 }
 
 label {
@@ -248,7 +469,7 @@ label {
 
 .search {
 	width: 100%;
-	grid-column: 1 / 6;
+	grid-column: 1 / -1;
 }
 
 .name-sort-button {
@@ -293,13 +514,15 @@ label {
 
 .plant-list {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(350px, 350px));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
 	gap: 1.25rem;
 }
 
 .plant-card {
 	display: flex;
 	flex-direction: column;
+	width: 100%;
+	max-width: 350px;
 	gap: 10px;
 	padding: 20px;
 	background: var(--surface);
@@ -337,6 +560,7 @@ label {
 
 .plant-card .card-actions {
 	display: flex;
+	flex-wrap: nowrap;
 	gap: 8px;
 	margin-top: auto;
 	padding-top: 10px;
@@ -372,6 +596,23 @@ label {
 	cursor: pointer;
 }
 
+.card-actions .icon-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 40px;
+	padding: 8px 10px;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 0.9rem;
+	white-space: nowrap;
+}
+
+.action-icon {
+	flex: 0 0 auto;
+}
+
 .favorites-filter,
 .favorite-button {
 	height: 42px;
@@ -385,7 +626,8 @@ label {
 }
 
 .card-actions .favorite-button {
-	border-radius: 4px;
+	height: 40px;
+	border-radius: 8px;
 	background: var(--subtle-surface);
 }
 
@@ -430,6 +672,28 @@ label {
 		font-size: 0.95rem;
 	}
 
+	.home-hero {
+		grid-template-columns: 1fr;
+		padding: 30px 24px 20px;
+	}
+
+	.home-copy h1 {
+		font-size: clamp(2.6rem, 12vw, 4rem);
+	}
+
+	.home-art svg {
+		width: min(78%, 300px);
+	}
+
+	.home-highlights {
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+
+	.home-highlight {
+		min-height: 0;
+	}
+
 	.navbar .links {
 		gap: 0;
 	}
@@ -443,6 +707,10 @@ label {
 	}
 
 	.auth-panel {
+		grid-template-columns: 1fr;
+	}
+
+	.admin-workspace {
 		grid-template-columns: 1fr;
 	}
 
@@ -464,7 +732,7 @@ label {
 	}
 
 	.plant-list {
-		grid-template-columns: minmax(0, 350px);
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
