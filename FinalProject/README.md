@@ -79,6 +79,8 @@ Optionally populate the database with sample plants:
 npm run db:seed
 ```
 
+**Warning:** Seeding permanently deletes all member accounts in the configured database. It upserts the sample plants and leaves other plant records unchanged.
+
 Start the client and server together:
 
 ```sh

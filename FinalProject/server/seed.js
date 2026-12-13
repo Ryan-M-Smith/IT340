@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import Plant from "./models/plant.js";
+import User from "./models/user.js";
 
 dotenv.config({ path: resolve(dirname(fileURLToPath(import.meta.url)), "../.env") });
 
@@ -130,7 +131,8 @@ try {
 			upsert: true
 		}
 	})));
-	console.log(`Seeded ${plants.length} plants without removing existing records.`);
+	const { deletedCount } = await User.deleteMany({});
+	console.log(`Seeded ${plants.length} plants and deleted ${deletedCount} member accounts.`);
 } catch (error) {
 	console.error("Error seeding database:", error);
 	process.exitCode = 1;
